@@ -11,7 +11,7 @@
     y: '#ffd23d', yd: '#8a6a12', c: '#3dd9ff', cd: '#1a5f73',
     w: '#ece9e0', gr: '#8d8aa0', gk: '#4a4660', sk: '#f2c9a0', skd: '#c9946a', r: '#ff4b3d',
   };
-  const FONT = "'VT323','IBM Plex Mono',ui-monospace,monospace";
+  const FONT = "'VT323','Courier Prime',monospace";
   let uid = 0;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));

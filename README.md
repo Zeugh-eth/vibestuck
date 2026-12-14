@@ -17,9 +17,13 @@ The demo episode (`000-boot`, in PT-BR) walks through the format.
 
 ## Episodes
 
-An episode is a plain script in `episodes/` that calls `VS.episode({...})`, listed in `episodes/manifest.js`. The schema and the nine procedural pixel scenes (operator, terminal, alert, chart, checklist, fork, bigtext, bug, ship) are documented in [CLAUDE.md](CLAUDE.md), which doubles as the instructions an agent follows to write them.
+An episode is a plain script in `episodes/` that calls `VS.episode({...})`, listed in `episodes/manifest.js`. The schema and the nine procedural pixel scenes (operator, terminal, alert, chart, checklist, fork, bigtext, bug, ship) are documented in [AGENTS.md](AGENTS.md), which is also what any agent (Claude, Codex, Gemini...) reads before working here.
 
 Episodes are **gitignored on purpose**. They are your deliverables and can contain private project details. Only the demo is tracked.
+
+## Contributing
+
+PRs from people and agents are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Keys
 
