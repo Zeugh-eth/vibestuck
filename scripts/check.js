@@ -7,7 +7,7 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const vm = require('vm');
 
-const tracked = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean);
+const tracked = execSync('git ls-files -z', { encoding: 'utf8' }).split('\0').filter(Boolean);
 const ALLOWED_EPISODES = new Set(['episodes/000-boot.js', 'episodes/manifest.example.js']);
 const problems = [];
 

@@ -116,8 +116,8 @@ a:hover { color: var(--cmd); }
 .vs-note .hint { font-weight: 400; letter-spacing: 0; margin-left: 6px; opacity: .85; }
 .vs-note[data-has] { border-color: var(--cmd); border-style: solid; }
 .vs-note[data-has] label { color: var(--cmd); }
-.vs-note textarea { width: 100%; height: 38px; margin-top: 6px; resize: vertical; font: inherit; font-size: 15px; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 8px; transition: height .15s; }
-.vs-note textarea:focus, .vs-note[data-has] textarea { height: 84px; }
+.vs-note textarea { width: 100%; height: 2.4em; margin-top: 6px; resize: vertical; font: inherit; font-size: .92em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 8px; transition: height .15s; }
+.vs-note textarea:focus, .vs-note[data-has] textarea { height: 5.2em; }
 
 /* next command: the big "> link" */
 .vs-next { max-width: var(--measure); margin: 26px auto 0; font-size: 1.3em; font-weight: 700; }
@@ -144,7 +144,7 @@ a:hover { color: var(--cmd); }
 .vs-opt input { margin-top: 5px; accent-color: var(--cmd); }
 .vs-opt .k { font-weight: 700; color: var(--cmd); }
 .vs-opt small { display: block; color: var(--ink-soft); font-size: 13px; }
-.vs-ask textarea { width: 100%; min-height: 64px; margin-top: 6px; resize: vertical; font: inherit; font-size: 15px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); padding: 8px; }
+.vs-ask textarea { width: 100%; min-height: 64px; margin-top: 6px; resize: vertical; font: inherit; font-size: .92em; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); padding: 8px; }
 .vs-copy { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .vs-copy button { background: var(--ink); color: var(--paper); border: 0; font: inherit; font-weight: 700; letter-spacing: .5px; padding: 10px 16px; cursor: pointer; }
 .vs-copy button:hover, .vs-copy button:focus-visible { background: var(--cmd); }

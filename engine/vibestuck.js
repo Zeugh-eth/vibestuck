@@ -45,6 +45,7 @@
     CODEX: { tag: 'CX', color: '#6a3fb5', dark: '#b79bff' },
     GEMINI: { tag: 'GM', color: '#b5531f', dark: '#ffa36c' },
     CURSOR: { tag: 'CR', color: '#2f5f8a', dark: '#8fc3ff' },
+    DEVIN: { tag: 'DV', color: '#1f7a6a', dark: '#6fe0c8' },
   };
   function logLine(l) {
     if (typeof l === 'string') return `<p class="vs-line sys">${inline(l)}</p>`;
@@ -277,7 +278,9 @@
 
   function textSize() {
     const sizes = [15, 16, 17, 18, 19, 20, 22];
-    let i = sizes.indexOf(store.get('fs', 17)); if (i < 0) i = 2;
+    // Snap any saved size (including ones from older versions) to the nearest available step.
+    const saved = Number(store.get('fs', 17)) || 17;
+    let i = sizes.reduce((best, s, k) => (Math.abs(s - saved) < Math.abs(sizes[best] - saved) ? k : best), 2);
     const apply = () => { document.documentElement.style.setProperty('--fs', sizes[i] + 'px'); store.set('fs', sizes[i]); };
     apply();
     document.getElementById('vs-smaller').addEventListener('click', () => { i = Math.max(0, i - 1); apply(); });

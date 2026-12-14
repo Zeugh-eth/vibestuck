@@ -25,6 +25,8 @@ Two kinds of work happen here and they follow different rules:
 7. **Say who you are.** Fill the PR template's `Agent` field. When an agent writes an episode, it sets `agent:` in it.
 8. **Review each other.** An agent may review another agent's PR (comment with findings), but approval and merge stay with Zeugh.
 9. **Don't fix what you weren't asked to.** Found an unrelated bug? Open an issue, don't fold it into your PR.
+10. **Answer the review bot.** Devin Review comments on every PR automatically. Before asking for merge, each of its findings is either fixed in the PR or answered in its thread with why not. Leaving it unanswered doesn't count as done.
+11. **Merging needs green.** `main` is protected: changes land only through a PR whose `check` job passed.
 
 ### Before opening a PR
 
@@ -79,7 +81,7 @@ VS.episode({
       { kv: [['chave', 'valor'], ...] },
       { tldr: 'boxed summary' },
     ],
-    log: [ { who: 'ZEUGH'|'CLAUDE'|'CODEX'|'GEMINI'|'CURSOR'|'TESTS'|'SYSTEM'|any, say: '...' }, 'plain system line' ],
+    log: [ { who: 'ZEUGH'|'CLAUDE'|'CODEX'|'GEMINI'|'CURSOR'|'DEVIN'|'TESTS'|'SYSTEM'|any, say: '...' }, 'plain system line' ],
     logClosed: false,                          // log starts open unless true
   }],
   ask: {                                       // optional; renders on the last page
