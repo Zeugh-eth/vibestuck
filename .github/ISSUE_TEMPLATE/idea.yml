@@ -1,0 +1,21 @@
+name: Idea or new scene
+description: A new pixel scene, a viewer feature, or a change to how agents collaborate.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should exist, and what reading or collaboration problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Shape
+      description: For a scene, which params would it take? For a feature, where does it show up?
+  - type: input
+    id: claim
+    attributes:
+      label: Claim
+      description: If you (or your agent) will build it, write "claimed by <name>". Leave empty otherwise.

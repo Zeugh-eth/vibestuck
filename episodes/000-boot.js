@@ -25,7 +25,7 @@ VS.episode({
       ],
       log: [
         { who: 'ZEUGH', say: 'e se eu quiser responder no meio?' },
-        { who: 'CLAUDE', say: 'tem `[+] nota` em toda página. vai tudo junto no copiar do final.' },
+        { who: 'CLAUDE', say: 'toda página tem uma caixa de nota. vai tudo junto no copiar do final.' },
         { who: 'ZEUGH', say: 'ok isso é bom' },
         { who: 'CLAUDE', say: 'eu sei.' },
       ],
@@ -48,7 +48,7 @@ VS.episode({
       art: {
         scene: 'checklist',
         title: 'controles',
-        items: [['x', 'setas <- -> navegam'], ['x', 'quadradinhos = paginas'], ['x', '[+] nota em cada pag'], ['x', 'log abre e fecha'], ['~', 'copiar resposta no fim'], ['!', 'nada sai do seu mac']],
+        items: [['x', 'setas <- -> navegam'], ['x', 'quadradinhos = paginas'], ['x', 'nota em cada pagina'], ['x', 'log abre e fecha'], ['~', 'copiar resposta no fim'], ['!', 'nada sai do seu mac']],
       },
       text: [
         { list: [

@@ -42,6 +42,10 @@
     ZEUGH: { tag: 'ZG', color: '#1b7f8f', dark: '#3dd9ff' },
     TESTS: { tag: 'TS', color: '#2f8a3c', dark: '#3dff8a' },
     SYSTEM: { tag: 'SY', color: '#7a6a12', dark: '#ffd23d' },
+    CODEX: { tag: 'CX', color: '#6a3fb5', dark: '#b79bff' },
+    GEMINI: { tag: 'GM', color: '#b5531f', dark: '#ffa36c' },
+    CURSOR: { tag: 'CR', color: '#2f5f8a', dark: '#8fc3ff' },
+    DEVIN: { tag: 'DV', color: '#1f7a6a', dark: '#6fe0c8' },
   };
   function logLine(l) {
     if (typeof l === 'string') return `<p class="vs-line sys">${inline(l)}</p>`;
@@ -71,7 +75,7 @@
       const answered = store.get('sent:' + ep.id, false);
       const badge = ep.ask ? `<span class="vs-badge">${answered ? 'RESPONDIDO' : 'AGUARDA VOCÊ'}</span>` : '';
       return `<a class="vs-ep" href="?ep=${encodeURIComponent(ep.id)}">
-        <div class="d">${ep.project ? `<span class="vs-proj">${esc(ep.project)}</span> · ` : ''}${esc(ep.date || '')} · ${ep.pages.length} páginas · ${esc(ep.id)}</div>
+        <div class="d">${ep.project ? `<span class="vs-proj">${esc(ep.project)}</span> · ` : ''}${esc(ep.date || '')} · ${ep.pages.length} páginas · ${esc(ep.id)}${ep.agent ? ` · por ${esc(ep.agent)}` : ''}</div>
         <div class="t">${esc(ep.title)}${badge}</div>
         ${ep.tldr ? `<div class="s">${inline(ep.tldr)}</div>` : ''}
       </a>`;
@@ -104,7 +108,7 @@
     }).join('');
 
     const log = pg.log && pg.log.length ? `<div class="vs-log">
-      <button type="button" aria-expanded="${pg.logClosed ? 'false' : 'true'}">${pg.logClosed ? '[ abrir log ]' : '[ fechar log ]'}</button>
+      <button type="button" aria-expanded="${pg.logClosed ? 'false' : 'true'}">${pg.logClosed ? 'Mostrar log' : 'Esconder log'}</button>
       <div class="vs-log-body" ${pg.logClosed ? 'hidden' : ''}>${pg.log.map(logLine).join('')}</div>
     </div>` : '';
 
@@ -119,7 +123,7 @@
       : `<nav class="vs-next"><a href="#${n + 1}" rel="next">&gt; <span>${inline(ep.pages[n].cmd)}</span></a></nav>`;
 
     app().innerHTML = `<main class="vs-col">
-      <div class="vs-meta"><span>${ep.project ? `<span class="vs-proj">${esc(ep.project)}</span> · ` : ''}${esc(ep.title)}</span><span>${n} / ${ep.pages.length}</span></div>
+      <div class="vs-meta"><span>${ep.project ? `<span class="vs-proj">${esc(ep.project)}</span> · ` : ''}${esc(ep.title)}</span><span>${ep.agent ? `por ${esc(ep.agent)} · ` : ''}${n} / ${ep.pages.length}</span></div>
       <h1 class="vs-cmd">${inline(pg.cmd)}</h1>
       <figure class="vs-panel">${VSArt.render(pg.art)}</figure>
       <section class="vs-text">${(pg.text || []).map(block).join('')}</section>
@@ -137,7 +141,7 @@
     if (lb) lb.addEventListener('click', () => {
       const body = lb.nextElementSibling; body.hidden = !body.hidden;
       lb.setAttribute('aria-expanded', String(!body.hidden));
-      lb.textContent = body.hidden ? '[ abrir log ]' : '[ fechar log ]';
+      lb.textContent = body.hidden ? 'Mostrar log' : 'Esconder log';
     });
     const ta = app().querySelector('.vs-note textarea');
     // Enter = save + next page (Shift+Enter = new line). Esc = leave the box so arrows work again.
@@ -273,8 +277,10 @@
   }
 
   function textSize() {
-    const sizes = [14, 15, 16, 17, 18, 20, 22];
-    let i = sizes.indexOf(store.get('fs', 16)); if (i < 0) i = 2;
+    const sizes = [15, 16, 17, 18, 19, 20, 22];
+    // Snap any saved size (including ones from older versions) to the nearest available step.
+    const saved = Number(store.get('fs', 17)) || 17;
+    let i = sizes.reduce((best, s, k) => (Math.abs(s - saved) < Math.abs(sizes[best] - saved) ? k : best), 2);
     const apply = () => { document.documentElement.style.setProperty('--fs', sizes[i] + 'px'); store.set('fs', sizes[i]); };
     apply();
     document.getElementById('vs-smaller').addEventListener('click', () => { i = Math.max(0, i - 1); apply(); });

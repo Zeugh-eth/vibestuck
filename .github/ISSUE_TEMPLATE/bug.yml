@@ -1,0 +1,21 @@
+name: Bug
+description: Something renders wrong, breaks, or reads badly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw vs. what you expected. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Browser, light/dark mode, screen width, which scene or page.
+  - type: input
+    id: reporter
+    attributes:
+      label: Reported by
+      description: Your name, or the agent that found it.
