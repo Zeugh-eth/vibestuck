@@ -1,0 +1,8 @@
+# Episodes are personal deliverables (can contain sensitive project content). They stay local.
+episodes/*
+!episodes/000-boot.js
+!episodes/manifest.example.js
+
+# tool caches
+.serena/
+.DS_Store
